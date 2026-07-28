@@ -1,6 +1,9 @@
 """A small sample "city road network" graph used as the default demo."""
 
-from .graph import Graph
+try:
+    from .graph import Graph
+except ImportError:  # pragma: no cover - fallback for top-level module imports
+    from graph import Graph
 
 SAMPLE_EDGES = [
     ("Hyderabad", "Warangal", 150),

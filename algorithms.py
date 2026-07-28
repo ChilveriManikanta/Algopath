@@ -10,8 +10,12 @@ their theoretical Big-O complexity.
 from collections import deque
 from dataclasses import dataclass, field
 
-from .graph import Graph
-from .priority_queue import PriorityQueue
+try:
+    from .graph import Graph
+    from .priority_queue import PriorityQueue
+except ImportError:  # pragma: no cover - fallback for top-level module imports
+    from graph import Graph
+    from priority_queue import PriorityQueue
 
 
 @dataclass
