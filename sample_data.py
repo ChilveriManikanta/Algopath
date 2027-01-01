@@ -1,8 +1,8 @@
 """A small sample "city road network" graph used as the default demo."""
 
-try:
+if __spec__ is not None and __spec__.parent:
     from .graph import Graph
-except ImportError:  # pragma: no cover - fallback for top-level module imports
+else:
     from graph import Graph
 
 SAMPLE_EDGES = [
