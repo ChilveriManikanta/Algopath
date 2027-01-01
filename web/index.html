@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Plan a drive with stops and directions, or explore shortest paths with Dijkstra, BFS and DFS."
+    />
+    <title>AlgoPath · Route planner</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" href="vendor/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="vendor/leaflet.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="vendor/leaflet.js"></script>
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="./"><img src="mark.svg" alt="" width="36" height="36" />AlgoPath</a>
+      <nav aria-label="Workspaces">
+        <button id="planner" aria-pressed="true"><i data-icon="route"></i>Route planner</button>
+        <button id="lab" aria-pressed="false"><i data-icon="graph"></i>Algorithm lab</button>
+      </nav>
+      <div class="utilities">
+        <button id="saved" aria-label="Saved routes">
+          <i data-icon="bookmark"></i><span>Saved routes</span>
+        </button>
+        <button
+          id="help"
+          class="square"
+          aria-label="Help and map credits"
+          title="Help and map credits"
+        >
+          <i data-icon="help"></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="panel" aria-label="Route planning tools">
+        <div id="form"></div>
+        <div id="message" role="status"></div>
+        <div id="results"><p>Loading route planner…</p></div>
+      </section>
+      <section class="map-shell" aria-label="Interactive map">
+        <div id="map" aria-label="Route map"></div>
+        <div class="map-top">
+          <button
+            id="layers"
+            class="float"
+            aria-pressed="false"
+            title="Switch between the regional atlas and OpenStreetMap"
+          >
+            <i data-icon="layers"></i><span>Street map</span>
+          </button>
+          <button id="expand" class="float square" aria-label="Expand map" title="Expand map">
+            <i data-icon="expand"></i>
+          </button>
+        </div>
+        <div class="map-bottom">
+          <button
+            id="fit"
+            class="float square"
+            aria-label="Fit route to map"
+            title="Fit route to map"
+          >
+            <i data-icon="focus"></i>
+          </button>
+          <div class="float stack">
+            <button id="plus" class="square" aria-label="Zoom in" title="Zoom in">
+              <i data-icon="plus"></i>
+            </button>
+            <button id="minus" class="square" aria-label="Zoom out" title="Zoom out">
+              <i data-icon="minus"></i>
+            </button>
+          </div>
+        </div>
+        <div id="pick" hidden></div>
+        <div id="map-status" role="status" hidden></div>
+      </section>
+    </main>
+    <dialog id="modal" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title"></h2>
+        <button id="close" class="square" aria-label="Close dialog">
+          <i data-icon="close"></i>
+        </button>
+      </div>
+      <div id="modal-body"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <noscript>Enable JavaScript to use the interactive route planner.</noscript>
+  </body>
+</html>

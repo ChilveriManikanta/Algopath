@@ -1,0 +1,1364 @@
+{
+ "Mumbai": [
+  "Maharashtra",
+  19.01894,
+  72.85504,
+  18978
+ ],
+ "Delhi": [
+  "Delhi",
+  28.67194,
+  77.22806,
+  15926
+ ],
+ "Kolkata": [
+  "West Bengal",
+  22.49692,
+  88.32273,
+  14787
+ ],
+ "Chennai": [
+  "Tamil Nadu",
+  13.0827,
+  80.2707,
+  7163
+ ],
+ "Bengaluru": [
+  "Karnataka",
+  12.9716,
+  77.5946,
+  6787
+ ],
+ "Hyderabad": [
+  "Telangana",
+  17.385,
+  78.4867,
+  6376
+ ],
+ "Ahmedabad": [
+  "Gujarat",
+  23.032,
+  72.57806,
+  5375
+ ],
+ "Howrah": [
+  "West Bengal",
+  22.58039,
+  88.32995,
+  4841
+ ],
+ "Pune": [
+  "Maharashtra",
+  18.53196,
+  73.84806,
+  4672
+ ],
+ "Surat": [
+  "Gujarat",
+  21.20193,
+  72.83809,
+  3842
+ ],
+ "Kanpur": [
+  "Uttar Pradesh",
+  26.46195,
+  80.31805,
+  3162
+ ],
+ "Jaipur": [
+  "Rajasthan",
+  26.92308,
+  75.80804,
+  2917
+ ],
+ "Lucknow": [
+  "Uttar Pradesh",
+  26.85699,
+  80.91305,
+  2695
+ ],
+ "Nagpur": [
+  "Maharashtra",
+  21.17191,
+  79.08805,
+  2454
+ ],
+ "Patna": [
+  "Bihar",
+  25.62691,
+  85.12809,
+  2158
+ ],
+ "Indore": [
+  "Madhya Pradesh",
+  22.71701,
+  75.86308,
+  2026
+ ],
+ "Vadodara": [
+  "Gujarat",
+  22.31197,
+  73.17807,
+  1756
+ ],
+ "Bhopal": [
+  "Madhya Pradesh",
+  23.25193,
+  77.40805,
+  1727
+ ],
+ "Coimbatore": [
+  "Tamil Nadu",
+  11.00191,
+  76.94808,
+  1696
+ ],
+ "Ludhiana": [
+  "Punjab",
+  30.92971,
+  75.87031,
+  1649
+ ],
+ "Agra": [
+  "Uttar Pradesh",
+  27.17237,
+  78.01308,
+  1592
+ ],
+ "Kalyan": [
+  "Maharashtra",
+  19.25023,
+  73.16017,
+  1576
+ ],
+ "Visakhapatnam": [
+  "Andhra Pradesh",
+  17.6868,
+  83.2185,
+  1529
+ ],
+ "Kochi": [
+  "Kerala",
+  10.01695,
+  76.22197,
+  1519
+ ],
+ "Nashik": [
+  "Maharashtra",
+  20.00237,
+  73.77804,
+  1473
+ ],
+ "Meerut": [
+  "Uttar Pradesh",
+  29.00236,
+  77.69805,
+  1398
+ ],
+ "Faridabad": [
+  "Haryana",
+  28.43528,
+  77.31472,
+  1394
+ ],
+ "Varanasi": [
+  "Uttar Pradesh",
+  25.33194,
+  82.99809,
+  1352
+ ],
+ "Ghaziabad": [
+  "Uttar Pradesh",
+  28.66233,
+  77.40645,
+  1341
+ ],
+ "Asansol": [
+  "West Bengal",
+  23.68528,
+  86.98139,
+  1328
+ ],
+ "Jamshedpur": [
+  "Jharkhand",
+  22.78948,
+  86.19557,
+  1300
+ ],
+ "Madurai": [
+  "Tamil Nadu",
+  9.92197,
+  78.11808,
+  1294
+ ],
+ "Jabalpur": [
+  "Madhya Pradesh",
+  23.177,
+  79.95311,
+  1285
+ ],
+ "Rajkot": [
+  "Gujarat",
+  22.31197,
+  70.79806,
+  1260
+ ],
+ "Dhanbad": [
+  "Jharkhand",
+  23.80234,
+  86.41804,
+  1246
+ ],
+ "Amritsar": [
+  "Punjab",
+  31.64194,
+  74.86805,
+  1212
+ ],
+ "Warangal": [
+  "Telangana",
+  18.01,
+  79.57999,
+  1203
+ ],
+ "Prayagraj": [
+  "Uttar Pradesh",
+  25.45694,
+  81.83806,
+  1201
+ ],
+ "Srinagar": [
+  "Jammu and Kashmir",
+  34.10192,
+  74.81306,
+  1140
+ ],
+ "Vijayawada": [
+  "Andhra Pradesh",
+  16.52191,
+  80.62806,
+  1137
+ ],
+ "Aurangabad": [
+  "Maharashtra",
+  19.89764,
+  75.31836,
+  1113
+ ],
+ "Bhilai": [
+  "Chhattisgarh",
+  21.21861,
+  81.43139,
+  1097
+ ],
+ "Solapur": [
+  "Maharashtra",
+  17.6599,
+  75.9064,
+  1057
+ ],
+ "Ranchi": [
+  "Jharkhand",
+  23.37195,
+  85.32808,
+  1044
+ ],
+ "Jodhpur": [
+  "Rajasthan",
+  26.29371,
+  73.01483,
+  995
+ ],
+ "Guwahati": [
+  "Assam",
+  26.16196,
+  91.76805,
+  983
+ ],
+ "Chandigarh": [
+  "Chandigarh",
+  30.72194,
+  76.77806,
+  979
+ ],
+ "Gwalior": [
+  "Madhya Pradesh",
+  26.23193,
+  78.17813,
+  978
+ ],
+ "Thiruvananthapuram": [
+  "Kerala",
+  8.50193,
+  76.94808,
+  954
+ ],
+ "Kozhikode": [
+  "Kerala",
+  11.25238,
+  75.76804,
+  953
+ ],
+ "Tiruchirappalli": [
+  "Tamil Nadu",
+  10.81194,
+  78.68802,
+  951
+ ],
+ "Hubballi": [
+  "Karnataka",
+  15.36192,
+  75.12307,
+  890
+ ],
+ "Mysuru": [
+  "Karnataka",
+  12.31193,
+  76.65807,
+  887
+ ],
+ "Raipur": [
+  "Chhattisgarh",
+  21.23694,
+  81.63306,
+  875
+ ],
+ "Salem": [
+  "Tamil Nadu",
+  11.67194,
+  78.17813,
+  873
+ ],
+ "Jalandhar": [
+  "Punjab",
+  31.33687,
+  75.56707,
+  855
+ ],
+ "Bhubaneswar": [
+  "Odisha",
+  20.27237,
+  85.82542,
+  844
+ ],
+ "Kota": [
+  "Rajasthan",
+  25.18194,
+  75.83305,
+  827
+ ],
+ "Jhansi": [
+  "Uttar Pradesh",
+  25.45295,
+  78.55747,
+  826
+ ],
+ "Bareilly": [
+  "Uttar Pradesh",
+  28.34733,
+  79.41805,
+  817
+ ],
+ "Aligarh": [
+  "Uttar Pradesh",
+  27.89416,
+  78.05984,
+  805
+ ],
+ "Bhiwandi": [
+  "Maharashtra",
+  19.35196,
+  73.12805,
+  795
+ ],
+ "Jammu": [
+  "Jammu and Kashmir",
+  32.71373,
+  74.84479,
+  791
+ ],
+ "Moradabad": [
+  "Uttar Pradesh",
+  28.84374,
+  78.75484,
+  787
+ ],
+ "Mangaluru": [
+  "Karnataka",
+  12.90002,
+  74.84999,
+  776
+ ],
+ "Kolhapur": [
+  "Maharashtra",
+  16.7,
+  74.22001,
+  750
+ ],
+ "Amravati": [
+  "Maharashtra",
+  20.94997,
+  77.77002,
+  734
+ ],
+ "Dehradun": [
+  "Uttarakhand",
+  30.32041,
+  78.05001,
+  714
+ ],
+ "Malegaon": [
+  "Maharashtra",
+  20.56036,
+  74.525,
+  690
+ ],
+ "Nellore": [
+  "Andhra Pradesh",
+  14.43998,
+  79.98994,
+  678
+ ],
+ "Gorakhpur": [
+  "Uttar Pradesh",
+  26.75039,
+  83.38002,
+  674
+ ],
+ "Shivamogga": [
+  "Karnataka",
+  13.93038,
+  75.56003,
+  654
+ ],
+ "Tiruppur": [
+  "Tamil Nadu",
+  11.08042,
+  77.33,
+  650
+ ],
+ "Rourkela": [
+  "Odisha",
+  22.23041,
+  84.82995,
+  625
+ ],
+ "Nanded": [
+  "Maharashtra",
+  19.16998,
+  77.30003,
+  623
+ ],
+ "Belagavi": [
+  "Karnataka",
+  15.86501,
+  74.505,
+  608
+ ],
+ "Sangli": [
+  "Maharashtra",
+  16.8604,
+  74.57502,
+  601
+ ],
+ "Chandrapur": [
+  "Maharashtra",
+  19.96998,
+  79.30001,
+  595
+ ],
+ "Ajmer": [
+  "Rajasthan",
+  26.45,
+  74.63998,
+  589
+ ],
+ "Cuttack": [
+  "Odisha",
+  20.47,
+  85.88994,
+  580
+ ],
+ "Bikaner": [
+  "Rajasthan",
+  28.03039,
+  73.32993,
+  576
+ ],
+ "Bhavnagar": [
+  "Gujarat",
+  21.77842,
+  72.12995,
+  554
+ ],
+ "Hisar": [
+  "Haryana",
+  29.16999,
+  75.72503,
+  544
+ ],
+ "Bilaspur": [
+  "Chhattisgarh",
+  22.09042,
+  82.15999,
+  543
+ ],
+ "Tirunelveli": [
+  "Tamil Nadu",
+  8.73041,
+  77.68998,
+  542
+ ],
+ "Guntur": [
+  "Andhra Pradesh",
+  16.33,
+  80.45001,
+  530
+ ],
+ "Siliguri": [
+  "West Bengal",
+  26.72042,
+  88.455,
+  515
+ ],
+ "Ujjain": [
+  "Madhya Pradesh",
+  23.1904,
+  75.79004,
+  513
+ ],
+ "Davangere": [
+  "Karnataka",
+  14.47001,
+  75.92001,
+  503
+ ],
+ "Akola": [
+  "Maharashtra",
+  20.70999,
+  77.01002,
+  503
+ ],
+ "Saharanpur": [
+  "Uttar Pradesh",
+  29.97002,
+  77.55004,
+  484
+ ],
+ "Bhatpara": [
+  "West Bengal",
+  22.85043,
+  88.52001,
+  483
+ ],
+ "Kalaburagi": [
+  "Karnataka",
+  17.34996,
+  76.82,
+  483
+ ],
+ "Dhule": [
+  "Maharashtra",
+  20.89998,
+  74.77,
+  479
+ ],
+ "Udaipur": [
+  "Rajasthan",
+  24.59998,
+  73.73001,
+  469
+ ],
+ "Ballari": [
+  "Karnataka",
+  15.15004,
+  76.91504,
+  445
+ ],
+ "Tuticorin": [
+  "Tamil Nadu",
+  8.81999,
+  78.13,
+  436
+ ],
+ "Kurnool": [
+  "Andhra Pradesh",
+  15.83,
+  78.03001,
+  424
+ ],
+ "Gaya": [
+  "Bihar",
+  24.79997,
+  85.00002,
+  423
+ ],
+ "Sikar": [
+  "Rajasthan",
+  27.61039,
+  75.14,
+  400
+ ],
+ "Tumakuru": [
+  "Karnataka",
+  13.32997,
+  77.10004,
+  399
+ ],
+ "Kollam": [
+  "Kerala",
+  8.90037,
+  76.56999,
+  394
+ ],
+ "Ahmednagar": [
+  "Maharashtra",
+  19.11042,
+  74.75,
+  391
+ ],
+ "Bhilwara": [
+  "Rajasthan",
+  25.35043,
+  74.63502,
+  389
+ ],
+ "Nizamabad": [
+  "Telangana",
+  18.6704,
+  78.10003,
+  388
+ ],
+ "Parbhani": [
+  "Maharashtra",
+  19.27039,
+  76.76001,
+  378
+ ],
+ "Shillong": [
+  "Meghalaya",
+  25.57049,
+  91.88001,
+  375
+ ],
+ "Latur": [
+  "Maharashtra",
+  18.40041,
+  76.56999,
+  374
+ ],
+ "Rajapalaiyam": [
+  "Tamil Nadu",
+  9.42039,
+  77.58001,
+  369
+ ],
+ "Bhagalpur": [
+  "Bihar",
+  25.23,
+  86.98,
+  361
+ ],
+ "Muzaffarnagar": [
+  "Uttar Pradesh",
+  29.48501,
+  77.69504,
+  349
+ ],
+ "Kadapa": [
+  "Andhra Pradesh",
+  14.4673,
+  78.8242,
+  340
+ ],
+ "Muzaffarpur": [
+  "Bihar",
+  26.12043,
+  85.37995,
+  333
+ ],
+ "Mathura": [
+  "Uttar Pradesh",
+  27.49999,
+  77.67003,
+  330
+ ],
+ "Patiala": [
+  "Punjab",
+  30.32041,
+  76.38499,
+  329
+ ],
+ "Sagar": [
+  "Madhya Pradesh",
+  23.85039,
+  78.75002,
+  328
+ ],
+ "Brahmapur": [
+  "Odisha",
+  19.31999,
+  84.79998,
+  324
+ ],
+ "Shahjahanpur": [
+  "Uttar Pradesh",
+  27.88038,
+  79.90503,
+  320
+ ],
+ "Rohtak": [
+  "Haryana",
+  28.90001,
+  76.58002,
+  317
+ ],
+ "New Delhi": [
+  "Delhi",
+  28.60002,
+  77.19998,
+  317
+ ],
+ "Sambalpur": [
+  "Odisha",
+  21.47041,
+  83.97006,
+  310
+ ],
+ "Ratlam": [
+  "Madhya Pradesh",
+  23.35039,
+  75.02998,
+  307
+ ],
+ "Firozabad": [
+  "Uttar Pradesh",
+  27.14998,
+  78.39495,
+  306
+ ],
+ "Rajahmundry": [
+  "Andhra Pradesh",
+  17.03034,
+  81.78998,
+  304
+ ],
+ "Barddhaman": [
+  "West Bengal",
+  23.25037,
+  87.86496,
+  301
+ ],
+ "Bidar": [
+  "Karnataka",
+  17.92292,
+  77.51753,
+  300
+ ],
+ "Rampur": [
+  "Uttar Pradesh",
+  28.81536,
+  79.02499,
+  296
+ ],
+ "Panipat": [
+  "Haryana",
+  29.40041,
+  76.96997,
+  292
+ ],
+ "Kakinada": [
+  "Andhra Pradesh",
+  16.96748,
+  82.2375,
+  292
+ ],
+ "Khammam": [
+  "Telangana",
+  17.28043,
+  80.16006,
+  290
+ ],
+ "Anantapur": [
+  "Andhra Pradesh",
+  14.6819,
+  77.6006,
+  290
+ ],
+ "Bhuj": [
+  "Gujarat",
+  23.25037,
+  69.80999,
+  289
+ ],
+ "Karimnagar": [
+  "Telangana",
+  18.46044,
+  79.10999,
+  288
+ ],
+ "Tirupati": [
+  "Andhra Pradesh",
+  13.65042,
+  79.42,
+  287
+ ],
+ "Hosapete": [
+  "Karnataka",
+  15.2804,
+  76.37502,
+  286
+ ],
+ "Mandya": [
+  "Karnataka",
+  12.57038,
+  76.92,
+  285
+ ],
+ "Alwar": [
+  "Rajasthan",
+  27.54536,
+  76.60493,
+  283
+ ],
+ "Aizawl": [
+  "Mizoram",
+  23.7104,
+  92.72002,
+  283
+ ],
+ "Vijayapura": [
+  "Karnataka",
+  16.83542,
+  75.70999,
+  271
+ ],
+ "Imphal": [
+  "Manipur",
+  24.79997,
+  93.95002,
+  264
+ ],
+ "Etawah": [
+  "Uttar Pradesh",
+  26.78546,
+  79.01496,
+  257
+ ],
+ "Raichur": [
+  "Karnataka",
+  16.21037,
+  77.35501,
+  255
+ ],
+ "Pathankot": [
+  "Punjab",
+  32.27034,
+  75.72002,
+  253
+ ],
+ "Chirala": [
+  "Andhra Pradesh",
+  15.86041,
+  80.34,
+  253
+ ],
+ "Sonipat": [
+  "Haryana",
+  29.0,
+  77.01999,
+  250
+ ],
+ "Mirzapur": [
+  "Uttar Pradesh",
+  25.14538,
+  82.56999,
+  245
+ ],
+ "Hapur": [
+  "Uttar Pradesh",
+  28.74366,
+  77.76279,
+  242
+ ],
+ "Eluru": [
+  "Andhra Pradesh",
+  16.71,
+  81.1,
+  240
+ ],
+ "Porbandar": [
+  "Gujarat",
+  21.66998,
+  69.67,
+  234
+ ],
+ "Bharatpur": [
+  "Rajasthan",
+  27.25036,
+  77.50001,
+  229
+ ],
+ "Puducherry": [
+  "Puducherry",
+  11.93499,
+  79.83,
+  227
+ ],
+ "Karnal": [
+  "Haryana",
+  29.68045,
+  76.96997,
+  225
+ ],
+ "Nagercoil": [
+  "Tamil Nadu",
+  8.18037,
+  77.42999,
+  224
+ ],
+ "Thanjavur": [
+  "Tamil Nadu",
+  10.77041,
+  79.15004,
+  219
+ ],
+ "Pali": [
+  "Rajasthan",
+  25.79038,
+  73.32993,
+  210
+ ],
+ "Agartala": [
+  "Tripura",
+  23.8354,
+  91.28,
+  203
+ ],
+ "Ongole": [
+  "Andhra Pradesh",
+  15.56038,
+  80.05004,
+  202
+ ],
+ "Puri": [
+  "Odisha",
+  19.82043,
+  85.90002,
+  201
+ ],
+ "Haldia": [
+  "West Bengal",
+  22.02567,
+  88.05833,
+  200
+ ],
+ "Dindigul": [
+  "Tamil Nadu",
+  10.37997,
+  78.00003,
+  200
+ ],
+ "Mahbubnagar": [
+  "Telangana",
+  16.75,
+  78,
+  200
+ ],
+ "Bulandshahr": [
+  "Uttar Pradesh",
+  28.41037,
+  77.84842,
+  198
+ ],
+ "Purnia": [
+  "Bihar",
+  25.78541,
+  87.47997,
+  198
+ ],
+ "Gurgaon": [
+  "Haryana",
+  28.45001,
+  77.01999,
+  197
+ ],
+ "Proddatur": [
+  "Andhra Pradesh",
+  14.75043,
+  78.57003,
+  197
+ ],
+ "Burhanpur": [
+  "Madhya Pradesh",
+  21.30039,
+  76.13002,
+  197
+ ],
+ "Gandhinagar": [
+  "Gujarat",
+  23.3004,
+  72.63995,
+  195
+ ],
+ "Machilipatnam": [
+  "Andhra Pradesh",
+  16.20042,
+  81.18,
+  192
+ ],
+ "Bhiwani": [
+  "Haryana",
+  28.81001,
+  76.12501,
+  190
+ ],
+ "Chittoor": [
+  "Andhra Pradesh",
+  13.217,
+  79.1,
+  190
+ ],
+ "Nandyal": [
+  "Andhra Pradesh",
+  15.52038,
+  78.47995,
+  188
+ ],
+ "Bhusawal": [
+  "Maharashtra",
+  21.02,
+  75.83004,
+  183
+ ],
+ "Bahraich": [
+  "Uttar Pradesh",
+  27.62042,
+  81.66994,
+  182
+ ],
+ "Sirsa": [
+  "Haryana",
+  29.49038,
+  75.02998,
+  181
+ ],
+ "Tonk": [
+  "Rajasthan",
+  26.15046,
+  75.79004,
+  181
+ ],
+ "Adoni": [
+  "Andhra Pradesh",
+  15.63,
+  77.275,
+  180
+ ],
+ "Vizianagaram": [
+  "Andhra Pradesh",
+  18.1204,
+  83.50001,
+  179
+ ],
+ "Vellore": [
+  "Tamil Nadu",
+  12.92039,
+  79.15004,
+  177
+ ],
+ "Alappuzha": [
+  "Kerala",
+  9.50041,
+  76.37001,
+  176
+ ],
+ "Shimla": [
+  "Himachal Pradesh",
+  31.10003,
+  77.1666,
+  173
+ ],
+ "Medinipur": [
+  "West Bengal",
+  22.33041,
+  87.15002,
+  169
+ ],
+ "Hindupur": [
+  "Andhra Pradesh",
+  13.78036,
+  77.48999,
+  168
+ ],
+ "Baramula": [
+  "Jammu and Kashmir",
+  34.20043,
+  74.35003,
+  167
+ ],
+ "Fatehpur": [
+  "Uttar Pradesh",
+  25.88037,
+  80.80002,
+  166
+ ],
+ "Dibrugarh": [
+  "Assam",
+  27.48332,
+  94.89999,
+  166
+ ],
+ "Sitapur": [
+  "Uttar Pradesh",
+  27.63001,
+  80.75,
+  164
+ ],
+ "Navsari": [
+  "Gujarat",
+  20.85039,
+  72.92003,
+  163
+ ],
+ "Budaun": [
+  "Uttar Pradesh",
+  28.03001,
+  79.08999,
+  161
+ ],
+ "Nalgonda": [
+  "Telangana",
+  17.058,
+  79.267,
+  160
+ ],
+ "Hoshiarpur": [
+  "Punjab",
+  31.51997,
+  75.98,
+  158
+ ],
+ "Cuddalore": [
+  "Tamil Nadu",
+  11.72041,
+  79.77,
+  158
+ ],
+ "Kanchipuram": [
+  "Tamil Nadu",
+  12.83372,
+  79.71667,
+  155
+ ],
+ "Faizabad": [
+  "Uttar Pradesh",
+  26.75039,
+  82.17001,
+  153
+ ],
+ "Silchar": [
+  "Assam",
+  24.79041,
+  92.79004,
+  152
+ ],
+ "Ambala": [
+  "Haryana",
+  30.32002,
+  76.82,
+  146
+ ],
+ "Krishnanagar": [
+  "West Bengal",
+  23.38034,
+  88.53004,
+  145
+ ],
+ "Kolar": [
+  "Karnataka",
+  13.13371,
+  78.13336,
+  144
+ ],
+ "Kumbakonam": [
+  "Tamil Nadu",
+  10.98048,
+  79.4,
+  139
+ ],
+ "Tiruvannamalai": [
+  "Tamil Nadu",
+  12.26037,
+  79.09997,
+  138
+ ],
+ "Pilibhit": [
+  "Uttar Pradesh",
+  28.63999,
+  79.81,
+  131
+ ],
+ "Abohar": [
+  "Punjab",
+  30.12042,
+  74.29003,
+  130
+ ],
+ "Port Blair": [
+  "Andaman and Nicobar",
+  11.66703,
+  92.73598,
+  127
+ ],
+ "Alipur Duar": [
+  "West Bengal",
+  26.48374,
+  89.56667,
+  127
+ ],
+ "Hathras": [
+  "Uttar Pradesh",
+  27.59998,
+  78.05001,
+  126
+ ],
+ "Suryapet": [
+  "Telangana",
+  17.14,
+  79.62,
+  120
+ ],
+ "Valparai": [
+  "Tamil Nadu",
+  10.32042,
+  76.96997,
+  114
+ ],
+ "Miryalaguda": [
+  "Telangana",
+  16.875,
+  79.57,
+  105
+ ],
+ "Amaravati": [
+  "Andhra Pradesh",
+  16.573,
+  80.358,
+  100
+ ],
+ "Kohima": [
+  "Nagaland",
+  25.667,
+  94.11657,
+  92
+ ],
+ "Kavali": [
+  "Andhra Pradesh",
+  14.91,
+  79.99,
+  90
+ ],
+ "Gudur": [
+  "Andhra Pradesh",
+  14.146,
+  79.85,
+  81
+ ],
+ "Gangtok": [
+  "Sikkim",
+  27.33333,
+  88.61665,
+  77
+ ],
+ "Karur": [
+  "Tamil Nadu",
+  10.95038,
+  78.08334,
+  76
+ ],
+ "Jorhat": [
+  "Assam",
+  26.74998,
+  94.21667,
+  69
+ ],
+ "Panaji": [
+  "Goa",
+  15.492,
+  73.818,
+  65
+ ],
+ "Gadwal": [
+  "Telangana",
+  16.23,
+  77.8,
+  65
+ ],
+ "Sopore": [
+  "Jammu and Kashmir",
+  34.29996,
+  74.46666,
+  63
+ ],
+ "Tezpur": [
+  "Assam",
+  26.63376,
+  92.80001,
+  58
+ ],
+ "Itanagar": [
+  "Arunachal Pradesh",
+  27.1004,
+  93.6166,
+  44
+ ],
+ "Goa": [
+  "Goa",
+  15.49,
+  73.83,
+  40
+ ],
+ "Daman": [
+  "Dadra and Nagar Haveli and Daman and Diu",
+  20.41701,
+  72.85001,
+  39
+ ],
+ "Srisailam": [
+  "Andhra Pradesh",
+  16.07,
+  78.87,
+  35
+ ],
+ "Leh": [
+  "Ladakh",
+  34.16156,
+  77.57229,
+  30
+ ],
+ "Silvassa": [
+  "Dadra and Nagar Haveli and Daman and Diu",
+  20.26658,
+  73.01662,
+  27
+ ],
+ "Diu": [
+  "Dadra and Nagar Haveli and Daman and Diu",
+  20.71967,
+  70.9904,
+  23
+ ],
+ "Dispur": [
+  "Assam",
+  26.14402,
+  91.76664,
+  16
+ ],
+ "Kavaratti": [
+  "Lakshadweep",
+  10.56257,
+  72.63687,
+  10
+ ]
+}
