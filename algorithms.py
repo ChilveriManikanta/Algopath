@@ -10,8 +10,12 @@ their theoretical Big-O complexity.
 from collections import deque
 from dataclasses import dataclass, field
 
-from .graph import Graph
-from .priority_queue import PriorityQueue
+if __spec__ is not None and __spec__.parent:
+    from .graph import Graph
+    from .priority_queue import PriorityQueue
+else:
+    from graph import Graph
+    from priority_queue import PriorityQueue
 
 
 @dataclass

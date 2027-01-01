@@ -1,6 +1,9 @@
 """A small sample "city road network" graph used as the default demo."""
 
-from .graph import Graph
+if __spec__ is not None and __spec__.parent:
+    from .graph import Graph
+else:
+    from graph import Graph
 
 SAMPLE_EDGES = [
     ("Hyderabad", "Warangal", 150),
