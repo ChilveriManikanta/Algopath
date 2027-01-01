@@ -1,104 +1,75 @@
-# AlgoPath: Graph-Based Route Optimizer
+# AlgoPath
 
-A route-optimization engine implemented in **Python and Java** that computes
-shortest paths across weighted graphs using three classic algorithms — BFS,
-DFS, and Dijkstra — built from scratch (custom adjacency-list graph, and a
-hand-rolled binary-heap priority queue in the Python version) rather than
-relying on a graph library.
+Plan a drive on a map or explore how a graph search chooses a path. The web interface runs as a static site. The original Python and Java command-line programs work independently.
 
-The project exists to demonstrate solid Data Structures & Algorithms
-fundamentals: correct graph traversal, shortest-path computation, Big-O
-complexity, and empirical benchmarking of how each algorithm scales.
+## Run the web planner
 
-## Why three algorithms?
-
-| Algorithm | Guarantees shortest path? | Complexity        | Notes                                   |
-|-----------|---------------------------|--------------------|------------------------------------------|
-| BFS       | Only for unweighted graphs | O(V + E)           | Shortest by *edge count*, ignores weights |
-| DFS       | No                          | O(V + E)           | Finds *a* path, often not optimal         |
-| Dijkstra  | Yes (non-negative weights) | O((V + E) log V)   | Uses a min-priority-queue internally      |
-
-Running all three on the same start/goal pair is the point: it visibly shows
-*why* Dijkstra is the right tool for weighted shortest-path problems, while
-BFS/DFS solve a different (or looser) version of the problem.
-
-## Project structure
-
-```
-algopath/
-├── python/
-│   ├── algopath/
-│   │   ├── graph.py           # Adjacency-list graph (from scratch)
-│   │   ├── priority_queue.py  # Binary-heap min-priority-queue (from scratch)
-│   │   ├── algorithms.py      # BFS, DFS, Dijkstra
-│   │   ├── visualizer.py      # matplotlib/networkx path visualization (PNG)
-│   │   ├── benchmark.py       # Runtime & operation-count benchmarking
-│   │   ├── sample_data.py     # Sample "city road network" demo graph
-│   │   └── cli.py             # Command-line interface
-│   └── output/                # Generated path visualizations (created at runtime)
-├── java/
-│   ├── Graph.java             # Same adjacency-list graph, in Java
-│   ├── Algorithms.java        # BFS, DFS, Dijkstra (Java PriorityQueue)
-│   └── Main.java              # CLI entry point
-└── README.md
-```
-
-## Running the Python version
-
-Requires Python 3.10+, `matplotlib`, and `networkx`:
+From the repository root, run the following command and open [localhost:8000](http://localhost:8000/).
 
 ```bash
-pip install matplotlib networkx
-cd python
-
-# Run all three algorithms on the sample city graph
-python -m algopath.cli --start Hyderabad --goal Chennai
-
-# Run just one algorithm
-python -m algopath.cli --start Hyderabad --goal Chennai --algo dijkstra
-
-# Try a random graph instead of the sample data
-python -m algopath.cli --random 40 --start N0 --goal N39
-
-# Compare runtime & operation count across graph sizes (10 -> 400 nodes)
-python -m algopath.cli --benchmark
+python -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
 
-Each run saves a PNG per algorithm into `python/output/`, with the computed
-path highlighted in orange, the start node in green, and the goal in red.
+No API key or build step is required for personal use. Serve the **contents of `web/`** on any HTTPS static host that supports JavaScript modules (`.mjs`, `text/javascript`). Opening the HTML as a local file will prevent module and data loading. Geolocation and the clipboard need a secure context such as HTTPS or localhost.
 
-## Running the Java version
+### Route planner
 
-Requires JDK 17+:
+1. Start with the saved Hyderabad–Chennai example. Select **Find routes** for a new OSRM estimate.
+2. Select an Indian city from the local suggestions, enter `latitude, longitude`, use your location, or select **Pick on map**. For other places, type a name and select **Search worldwide** or press Enter.
+3. Add up to three stops in travel order. Two-point trips request alternate routes. The routing service may return only one option.
+4. Choose a route card or its time label. Open **Directions** and select a step to zoom to the maneuver. **Open in Google Maps** sends the selected stops to Google for a separate route calculation. The path may differ.
+5. Use the bookmark to save the trip on this browser. A shared link carries the place names and coordinates in its URL fragment. Opening the link asks for confirmation before recalculating. Access to a private deployment is still required.
+
+Travel times exclude live traffic. Directions summarize OSRM maneuvers. Check local signage and current conditions when traveling. The regional map is generalized. Zoom in for OpenStreetMap street detail.
+
+### Algorithm lab
+
+Select two of the ten sample cities to see Python-generated paths. Use **Trace path** to follow the result. Dashed lines represent other graph connections. These costs are illustrative graph weights, independent of the OSRM driving distances.
+
+| Algorithm | Selection rule | Hyderabad to Chennai cost | Nodes visited | Complexity |
+| --- | --- | ---: | ---: | --- |
+| Dijkstra | Lowest total nonnegative weight | 695 | 10 | O((V + E) log V) |
+| BFS | Fewest edges | 1425 | 10 | O(V + E) |
+| DFS | First path in depth-first order | 1425 | 6 | O(V + E) |
+
+`tools/export_graph.py` runs the existing Python algorithms for all 90 ordered pairs. After changing `sample_data.py` or the algorithms, regenerate the lookup and run the tests from the repository root with Python 3.10+ and Node.js 22+.
 
 ```bash
-cd java
+python tools/export_graph.py
+python -m unittest discover -s tests -p test_web.py
+node --test tests/routing.test.mjs
+```
+
+The tests check all 270 graph results for path validity, cost and consistency with the engine. Routing adapter tests use local fixtures, so CI does not contact public map services.
+
+## Services, privacy and credits
+
+The browser calls map providers directly. Service URLs are grouped in `web/routing.mjs`. Use the sample defaults for light interactive use only. For a public or high-volume service, switch to hosted or self-managed endpoints that support the expected traffic, enforce quotas across clients and review provider policies. Never embed a private API key in browser code.
+
+- [OSRM](https://project-osrm.org/) receives coordinates for driving directions. The planner uses its [route service](https://project-osrm.org/docs/v5.24.0/api/#route-service) with a 3 km road snapping limit. The initial `web/example.json` is a simplified response for the opening trip. [Demo server policy](https://github.com/Project-OSRM/osrm-backend/wiki/Api-usage-policy).
+- [Nominatim](https://operations.osmfoundation.org/policies/nominatim/) receives explicit worldwide searches. Keystroke suggestions use `web/cities.json` locally. Search results are cached for the session and requests are spaced at least 1.1 seconds apart per page.
+- [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) provide map, search and road data under ODbL. Street view requests visible tiles using browser caching. [Tile policy](https://operations.osmfoundation.org/policies/tiles/). Routes and searches require connectivity. The regional overview, example and graph data ship with the app.
+- `web/atlas.json` contains simplified regional geometry from [Natural Earth](https://www.naturalearthdata.com/) including land, roads, rivers and administrative lines. Coordinates use delta-encoded longitude and latitude at 0.001° precision. Hill shading uses terrain roughness from [Mapzen terrain tiles](https://registry.opendata.aws/terrain-tiles/) with global GMTED2010 and SRTM data courtesy of USGS and ETOPO1 from NOAA. [Terrain attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). The local city list combines Natural Earth populated places with selected Indian cities and updated labels.
+- The web bundle includes [Leaflet 1.9.4](web/vendor/leaflet-LICENSE.txt) and [DM Sans](web/vendor/font-LICENSE.txt). No remote fonts, tracking scripts or account setup are required.
+
+## Python and Java tools
+
+The Python package is the checkout root. From its **parent directory**, using the default checkout name `Algopath`, run the following commands. Adjust the module name if the directory was renamed.
+
+```bash
+python -m pip install matplotlib networkx
+python -m Algopath.cli --start Hyderabad --goal Chennai
+python -m Algopath.cli --start Hyderabad --goal Chennai --algo dijkstra
+python -m Algopath.cli --random 40 --start N0 --goal N39
+python -m Algopath.cli --benchmark
+```
+
+The CLI saves a PNG per search in `output/`. The Python engine uses an adjacency list in `graph.py` and a binary heap in `priority_queue.py`. `visualizer.py` uses NetworkX and Matplotlib to render the graph.
+
+For Java, use JDK 17+ from the **repository root**.
+
+```bash
 javac -encoding UTF-8 *.java
-
-java Main Hyderabad Chennai      # custom start/goal
-java Main                        # defaults to Hyderabad -> Chennai
-java Main --benchmark            # runtime/operations across graph sizes
+java Main Hyderabad Chennai
+java Main --benchmark
 ```
-
-## Sample output
-
-```
-Graph: 10 nodes, 14 edges
-Finding path from 'Hyderabad' to 'Chennai'...
-
-Algorithm  Found   Cost   Nodes Expanded   Complexity         Path
-BFS        True    1425   10               O(V + E)           Hyderabad -> Vijayawada -> Visakhapatnam -> Chennai
-DFS        True    1425   6                O(V + E)           Hyderabad -> Vijayawada -> Visakhapatnam -> Chennai
-Dijkstra   True    695    10               O((V + E) log V)   Hyderabad -> Vijayawada -> Guntur -> Nellore -> Chennai
-```
-
-Note how BFS/DFS both return a valid path costing 1425, while Dijkstra finds
-the actual cheapest route at 695 — the exact distinction the algorithm exists
-to make.
-
-## Possible next steps
-
-- A\* search using a straight-line-distance heuristic
-- Bellman-Ford to support negative edge weights
-- A simple web UI (Flask) instead of/alongside the CLI
-- Persisting benchmark results to CSV for tracking improvements over time
