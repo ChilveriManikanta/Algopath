@@ -1,5 +1,6 @@
 import { $, safe, icon } from './ui.mjs';
-import { services, duration } from './routing.mjs';
+import { services, duration, mapPoint } from './routing.mjs';
+import { formatCoords, separation, validCoords } from './location.mjs';
 
 // Delta-encoded longitude/latitude in thousandths of a degree.
 function decode(line) {
@@ -217,16 +218,17 @@ export function setupMap(atlas, cities, choose, pick) {
     [7.1, 69.15],
     [23.7, 89.8],
   ]);
-  let wantStreet = false,
+  let wantStreet = true,
+    graphView = false,
     mode,
     lastFit,
     select = -1;
   const overlays = L.layerGroup().addTo(map);
-  let step;
+  let step, original, accuracyRing, previousView;
   function layers() {
-    const forced = map.getZoom() > 9.4 || !bounds.contains(map.getBounds());
-    const use = forced || wantStreet;
-    $('#layers').disabled = forced && !wantStreet;
+    const forced = select >= 0 || map.getZoom() > 9.4 || !bounds.contains(map.getBounds());
+    const use = forced || (!graphView && wantStreet);
+    $('#layers').disabled = forced;
     $('#layers').setAttribute('aria-label', use && !forced ? 'Regional map' : 'Street map');
     $('#layers').title = forced
       ? 'Fit a route in southern India to use the regional atlas'
@@ -255,11 +257,11 @@ export function setupMap(atlas, cities, choose, pick) {
       $('#map-status').hidden = true;
   });
   $('#layers').onclick = () => {
-    wantStreet = !wantStreet;
+    if (graphView) graphView = false;
+    wantStreet = !mode;
     layers();
   };
   map.on('moveend', layers);
-  layers();
   L.control.scale({ imperial: false, maxWidth: 96 }).addTo(map);
   $('#plus').onclick = () => map.zoomIn();
   $('#minus').onclick = () => map.zoomOut();
@@ -270,27 +272,89 @@ export function setupMap(atlas, cities, choose, pick) {
     $('#expand').title = name;
     $('#expand').setAttribute('aria-label', name);
     map.invalidateSize({ animate: false });
-    if (lastFit) fit();
+    if (select < 0 && lastFit) fit();
   };
   new ResizeObserver(() => map.invalidateSize({ animate: false })).observe($('#map'));
-  function stopPicking() {
+  function stopPicking(restore = true) {
+    if (select < 0) return;
     select = -1;
+    accuracyRing?.remove();
+    accuracyRing = undefined;
     $('#pick').hidden = true;
-    $('#map').classList.remove('picking');
+    $('.map-shell').classList.remove('adjusting');
+    if (restore) map.setView(previousView.center, previousView.zoom, { animate: false });
+    overlays.addTo(map);
+    original = undefined;
+    layers();
   }
-  function startPicking(i, label) {
+  function pinPosition() {
+    const ll = map.getCenter().wrap();
+    // Zooming alone must not quantize a selected address or a device fix.
+    return original && separation(original, ll) < 0.01 ? original : mapPoint(ll.lat, ll.lng);
+  }
+  function updateTarget() {
+    if (select < 0) return;
+    const target = pinPosition();
+    const zoomed = map.getZoom() >= 16;
+    $('#pin-coords').textContent = target ? formatCoords(target) : 'Outside map limits';
+    const radius = target?.accuracy ? 'Device radius ≈ ' + Math.ceil(target.accuracy) + ' m' : '';
+    $('#pin-hint').textContent = zoomed
+      ? radius || 'Drag the map or tap an entrance.'
+      : radius
+        ? radius + ' · Zoom in to check the pin.'
+        : 'Tap a street or zoom in to place the pin.';
+    $('#confirm-pin').disabled = !target || !zoomed;
+    $('#zoom-pin').hidden = zoomed;
+    $('#confirm-pin').hidden = !zoomed;
+  }
+  function startPicking(i, label, initial) {
+    stopPicking();
+    previousView = { center: map.getCenter(), zoom: map.getZoom() };
     select = i;
-    $('#pick').innerHTML = `Tap the map to set ${safe(label)}<button>Cancel</button>`;
-    $('#pick button').onclick = stopPicking;
+    original = initial;
+    overlays.remove();
+    step?.remove();
+    $('.map-shell').classList.add('adjusting');
+    map.invalidateSize({ animate: false });
+    $('#pick').innerHTML =
+      `<div><strong>Set ${safe(label)}</strong><span id="pin-coords"></span><small id="pin-hint"></small></div>
+      <div class="pin-actions"><button id="cancel-pin">Cancel</button>
+      <button id="zoom-pin">Zoom in</button><button id="confirm-pin">Use pin</button></div>`;
     $('#pick').hidden = false;
-    $('#map').classList.add('picking');
-    $('.map-shell').scrollIntoView({ block: 'nearest' });
+    $('#cancel-pin').onclick = () => stopPicking();
+    $('#zoom-pin').onclick = () => map.setZoom(17, { animate: false });
+    $('#confirm-pin').onclick = () => {
+      const slot = select,
+        target = pinPosition();
+      if (!target || map.getZoom() < 16 || slot < 0) return;
+      stopPicking(false);
+      pick(slot, target);
+    };
+    if (initial) {
+      if (initial.accuracy) {
+        accuracyRing = L.circle(initial, {
+          radius: initial.accuracy,
+          color: '#2455e6',
+          weight: 1.7,
+          fillOpacity: 0.12,
+          interactive: false,
+        }).addTo(map);
+        // Keep the exact fix at the centre, even for a broad accuracy circle.
+        const zoom = map.getBoundsZoom(accuracyRing.getBounds(), false, [80, 150]);
+        map.setView(initial, Math.min(18, zoom), { animate: false });
+      } else map.setView(initial, 17, { animate: false });
+    }
+    layers();
+    updateTarget();
+    $('.map-shell').scrollIntoView({ block: 'center' });
+    $('#map').focus({ preventScroll: true });
   }
+  map.on('move', updateTarget);
   map.on('click', (e) => {
     if (select < 0) return;
-    const slot = select;
-    stopPicking();
-    pick(slot, e.latlng.wrap());
+    const ll = e.latlng.wrap();
+    if (validCoords(ll.lat, ll.lng))
+      map.setView(ll, Math.max(map.getZoom(), 17), { animate: false });
   });
   function marker(at, html, cls, action, title, offset = 0) {
     const item = L.marker(at, {
@@ -354,15 +418,17 @@ export function setupMap(atlas, cities, choose, pick) {
     vectors(labels, lines);
   }
   function roads(places, routes, current, refit = true) {
+    graphView = false;
     const lines = routes.map((r) => r.line);
     const active = places.filter(Boolean);
     reset([...active, ...lines.flat()], active, refit, lines);
+    layers();
     const order = routes.map((_, i) => i).sort((a, b) => (a === current) - (b === current));
     for (const i of order) {
       const on = i === current,
         weight = on ? 6 : 5,
         line = lines[i];
-      const base = { smoothFactor: 0.65, interactive: false, lineCap: 'round' };
+      const base = { smoothFactor: 0.15, interactive: false, lineCap: 'round' };
       L.polyline(line, { ...base, color: '#fff', weight: weight + 5, opacity: 0.96 }).addTo(
         overlays,
       );
@@ -404,12 +470,40 @@ export function setupMap(atlas, cities, choose, pick) {
       );
     }
     places.forEach((p, i) => {
-      if (p) pin(p, i, places.length);
+      if (!p) return;
+      const match = routes[current]?.matches?.[i];
+      if (match && match.metres >= 1) {
+        L.polyline([p, match], {
+          weight: 3,
+          color: '#4b556d',
+          dashArray: '4 5',
+          interactive: false,
+        }).addTo(overlays);
+        L.circleMarker(match, {
+          radius: 4,
+          weight: 2,
+          color: '#fff',
+          fillColor: '#2455e6',
+          fillOpacity: 1,
+          interactive: false,
+        }).addTo(overlays);
+      }
+      if (p.accuracy)
+        L.circle(p, {
+          radius: p.accuracy,
+          weight: 1,
+          color: '#2455e6',
+          fillOpacity: 0.1,
+          interactive: false,
+        }).addTo(overlays);
+      pin(p, i, places.length);
     });
   }
   function graph(points, edges, path, refit = true, upto = path.length) {
+    graphView = true;
     const segment = path.slice(0, upto);
     reset(Object.values(points), Object.values(points), refit);
+    layers();
     for (const [a, b, cost] of edges) {
       const edge = L.polyline([points[a], points[b]], {
         color: '#8592a7',
@@ -436,7 +530,15 @@ export function setupMap(atlas, cities, choose, pick) {
     pin(points[path[0]], 0, 2);
     pin(points[path.at(-1)], 1, 2);
   }
+  function inspect(p, match) {
+    stopPicking();
+    step?.remove();
+    if (match) map.fitBounds([p, match], { padding: [65, 80], maxZoom: 19, animate: false });
+    else map.setView(p, 17, { animate: false });
+    $('.map-shell').scrollIntoView({ block: 'nearest' });
+  }
   function focus(at) {
+    stopPicking();
     step?.remove();
     map.setView(at, 16, { animate: false });
     step = L.circleMarker(at, {
@@ -448,5 +550,5 @@ export function setupMap(atlas, cities, choose, pick) {
     }).addTo(map);
     $('.map-shell').scrollIntoView({ block: 'nearest' });
   }
-  return { roads, graph, fit, focus, startPicking, stopPicking };
+  return { roads, graph, fit, focus, inspect, startPicking, stopPicking };
 }

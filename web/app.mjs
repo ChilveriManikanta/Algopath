@@ -11,6 +11,7 @@ import {
   readTrip,
   same,
 } from './routing.mjs';
+import { deviceFix, formatCoords, ROAD_LIMIT } from './location.mjs';
 import { setupMap } from './map.mjs';
 
 document.querySelectorAll('[data-icon]').forEach((el) => (el.outerHTML = icon(el.dataset.icon)));
@@ -36,14 +37,13 @@ Promise.all(files.map(data))
 function init([cities, atlas, graph, example]) {
   const city = (name) => {
     const [state, lat, lng] = cities[name];
-    return point(name, lat, lng, state + ', India');
+    return point(name, lat, lng, 'City centre · ' + state + ', India');
   };
   const local = Object.keys(cities).map(city);
   const graphPoints = Object.fromEntries(graph.nodes.map((n) => [n, city(n)]));
   const defaults = [city('Hyderabad'), city('Chennai')];
-  const map = setupMap(atlas, cities, selectRoute, (i, ll) => {
-    if (Math.abs(ll.lat) > 85) return notify('Choose a point closer to a road.');
-    setPlace(i, coordinates(ll.lat.toFixed(5) + ', ' + ll.lng.toFixed(5)));
+  const map = setupMap(atlas, cities, selectRoute, (i, p) => {
+    setPlace(i, p);
     if (document.body.classList.contains('expanded')) $('#expand').click();
     form.scrollIntoView({ block: 'nearest' });
   });
@@ -53,7 +53,7 @@ function init([cities, atlas, graph, example]) {
     sample = true,
     lab = false,
     dirty = false;
-  let pending, lookup, toast, animation;
+  let pending, lookup, toast, animation, locating;
   let pair = defaults.map((p) => p.name),
     algorithm = 'dijkstra';
   const key = 'algopath.saved.v1';
@@ -96,6 +96,7 @@ function init([cities, atlas, graph, example]) {
     if (e.key === 'Escape') {
       closeMenu();
       if (modal.open) return;
+      if (locating) return cancelLocate();
       if (!$('#pick').hidden) map.stopPicking();
       else if (document.body.classList.contains('expanded')) $('#expand').click();
     }
@@ -110,7 +111,9 @@ function init([cities, atlas, graph, example]) {
         const title = i === 0 ? 'Starting point' : last ? 'Destination' : 'Stop ' + i;
         const control = labMode
           ? `<select aria-label="${title}" id="place${i}">${graph.nodes.map((n) => `<option ${name === n ? 'selected' : ''}>${safe(n)}</option>`).join('')}</select>${icon('dropdown')}`
-          : `<input id="place${i}" type="text" autocomplete="off" maxlength="120" role="combobox" aria-label="${title}" aria-expanded="false" aria-controls="choices${i}" placeholder="${title}" value="${safe(name)}">
+          : `<input id="place${i}" type="text" autocomplete="off" maxlength="120" role="combobox" aria-label="${title}" aria-expanded="false" aria-describedby="detail${i}" aria-controls="choices${i}" placeholder="${title}" value="${safe(name)}">
+            <small class="place-detail" id="detail${i}"></small>
+            ${button('refine' + i, 'focus', 'Refine ' + label(i) + ' pin', 'refine')}
             ${button('clear' + i, 'close', last || i === 0 ? 'Clear ' + title.toLowerCase() : 'Remove stop ' + i, 'clear')}`;
         return `<div class="place ${last ? 'dest' : i ? 'stop' : 'from'}"><span class="indicator">${last ? icon('pin') : i ? i : ''}</span>${control}</div>`;
       })
@@ -118,6 +121,7 @@ function init([cities, atlas, graph, example]) {
   }
   function invalidate() {
     map.stopPicking();
+    cancelLocate();
     pending?.abort();
     pending = null;
     message();
@@ -138,30 +142,69 @@ function init([cities, atlas, graph, example]) {
     places[i] = p;
     const el = $('#place' + i);
     el.value = p?.name || '';
-    el.title = p?.region || '';
+    describe(i, p);
     el.blur();
     invalidate();
   }
-  function locate(i) {
+  function describe(i, p) {
+    const el = $('#place' + i);
+    const note = $('#detail' + i);
+    note.textContent = p?.region || '';
+    el.title = p ? [p.region, formatCoords(p)].filter(Boolean).join(' · ') : '';
+    el.classList.toggle('with-detail', !!note.textContent);
+    $('#refine' + i).hidden = !p;
+  }
+  function cancelLocate() {
+    if (!locating) return;
+    locating.abort();
+    locating = null;
+    message();
+  }
+  function preparePin() {
     closeMenu();
-    if (!navigator.geolocation)
-      return message('Location is unavailable here. Enter a place or pick a point on the map.');
-    const field = $('#place' + i);
-    const before = field.value;
-    message('Getting your location…');
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        if (!field.isConnected || field.value !== before) return;
-        const p = point('My location', pos.coords.latitude, pos.coords.longitude);
-        if (p) setPlace(i, p);
-        else message('Select a point closer to a road.');
-      },
-      () => {
-        if (field.isConnected)
-          message('Location unavailable. Allow access or choose a starting point.');
-      },
-      { timeout: 10000 },
-    );
+    cancelLocate();
+    map.stopPicking();
+    pending?.abort();
+    pending = null;
+    $('#find').disabled = false;
+    $('#find').innerHTML = icon('route') + 'Find routes';
+    message();
+  }
+  function refine(i, initial) {
+    preparePin();
+    map.startPicking(i, label(i), initial);
+  }
+  window.addEventListener('pagehide', cancelLocate);
+  async function locate(i) {
+    preparePin();
+    const task = new AbortController();
+    locating = task;
+    $('#message').innerHTML =
+      '<span id="progress">Finding a fresh location…</span> <button class="link" id="cancel-locate">Cancel</button>';
+    $('#cancel-locate').onclick = cancelLocate;
+    try {
+      const fix = await deviceFix(navigator.geolocation, {
+        signal: task.signal,
+        onReading: (reading) => {
+          if (!task.signal.aborted)
+            $('#progress').textContent =
+              'Improving location · ' + Math.ceil(reading.accuracy) + ' m radius';
+        },
+      });
+      if (task.signal.aborted) return;
+      const p = point(
+        'My location',
+        fix.lat,
+        fix.lng,
+        'Device estimate · ' + Math.ceil(fix.accuracy) + ' m radius',
+      );
+      locating = null;
+      refine(i, { ...p, accuracy: fix.accuracy });
+    } catch (e) {
+      if (!task.signal.aborted) message(e.message);
+    } finally {
+      if (locating === task) locating = null;
+    }
   }
   function suggest(i, global = false) {
     closeMenu();
@@ -184,7 +227,17 @@ function init([cities, atlas, graph, example]) {
       b.onclick = action;
       menu.append(b);
     }
-    const pick = (p) => option('pin', p.name, p.region, () => setPlace(i, p));
+    const pick = (p) =>
+      option(
+        'pin',
+        p.name,
+        global ? [p.region, formatCoords(p)].filter(Boolean).join(' · ') : p.region,
+        () => {
+          setPlace(i, p);
+          if (global || p.region === 'Map pin') map.inspect(p);
+          else map.fit();
+        },
+      );
     if (global) {
       lookup = new AbortController();
       const signal = lookup.signal;
@@ -203,7 +256,7 @@ function init([cities, atlas, graph, example]) {
       option('focus', 'Pick on map', '', () => {
         closeMenu();
         input.blur();
-        map.startPicking(i, label(i));
+        refine(i);
       });
       const coords = coordinates(text);
       if (coords) pick(coords);
@@ -242,7 +295,8 @@ function init([cities, atlas, graph, example]) {
       <button id="find" class="primary">${icon('route')}Find routes</button></form>`;
     places.forEach((p, i) => {
       const el = $('#place' + i);
-      el.title = p?.region || '';
+      describe(i, p);
+      $('#refine' + i).onclick = () => refine(i, places[i]);
       el.onfocus = () => {
         el.select();
         suggest(i);
@@ -251,7 +305,7 @@ function init([cities, atlas, graph, example]) {
         if (!el.parentElement.querySelector('.choices')) suggest(i);
       };
       el.oninput = () => {
-        el.title = '';
+        describe(i, null);
         places[i] = null;
         invalidate();
         suggest(i);
@@ -264,10 +318,18 @@ function init([cities, atlas, graph, example]) {
         if (e.key === 'Enter') {
           e.preventDefault();
           const v = el.value.trim();
+          if (places[i]?.name === v) {
+            closeMenu();
+            el.blur();
+            return;
+          }
           const match =
             coordinates(v) || local.find((p) => p.name.toLowerCase() === v.toLowerCase());
-          if (match) setPlace(i, match);
-          else if (v.length > 1) suggest(i, true);
+          if (match) {
+            setPlace(i, match);
+            if (match.region === 'Map pin') map.inspect(match);
+            else map.fit();
+          } else if (v.length > 1) suggest(i, true);
         }
       };
       el.parentElement.onfocusout = (e) => {
@@ -310,7 +372,7 @@ function init([cities, atlas, graph, example]) {
         (b, i) =>
           (b.onclick = () => {
             modal.close();
-            map.startPicking(i, label(i));
+            refine(i);
           }),
       );
     };
@@ -322,6 +384,7 @@ function init([cities, atlas, graph, example]) {
   async function calculate(option = 0) {
     closeMenu();
     map.stopPicking();
+    cancelLocate();
     pending?.abort();
     for (const [i, p] of places.entries()) {
       if (p) continue;
@@ -330,6 +393,7 @@ function init([cities, atlas, graph, example]) {
       if (match) {
         places[i] = match;
         $('#place' + i).value = match.name;
+        describe(i, match);
       } else {
         $('#place' + i).focus();
         suggest(i, q.length > 1);
@@ -388,7 +452,11 @@ function init([cities, atlas, graph, example]) {
     }
   }
   function trip() {
-    return { places, option: current };
+    // A shared or saved location is a pin, never a current GPS reading.
+    return {
+      places: places.map((p) => (p.accuracy ? point('Saved pin', p.lat, p.lng, 'Map pin') : p)),
+      option: current,
+    };
   }
   function savedIndex() {
     return saves.findIndex(
@@ -408,6 +476,23 @@ function init([cities, atlas, graph, example]) {
       return false;
     }
   }
+  function showMatches(route) {
+    const container = document.createElement('div');
+    container.className = 'road-matches';
+    for (const [i, match] of route.matches.entries()) {
+      if (match.metres < 10) continue;
+      const b = document.createElement('button');
+      const where = i === 0 ? 'Start' : i === places.length - 1 ? 'Destination' : 'Stop ' + i;
+      const road = match.road || 'Driving road';
+      b.innerHTML =
+        icon('focus') +
+        `<span><strong>${where} · ${Math.round(match.metres)} m from pin</strong><small>${safe(road)}</small></span>`;
+      b.title = 'Zoom to the road and the original pin';
+      b.onclick = () => map.inspect(places[i], match);
+      container.append(b);
+    }
+    if (container.childElementCount) results.querySelector('.title').after(container);
+  }
   function selectRoute(i, refit = false) {
     current = i;
     map.roads(places, paths, current, refit);
@@ -424,6 +509,7 @@ function init([cities, atlas, graph, example]) {
       ${button('save', 'bookmark', saved ? 'Unsave route' : 'Save route', 'outline ' + (saved ? 'marked' : ''))}
       ${button('share', 'share', 'Share route', 'outline')}</div>
       <p class="note">${icon('info')}Time estimates exclude live traffic.</p>`;
+    showMatches(paths[i]);
     results.querySelectorAll('.route').forEach(
       (b, j) =>
         (b.onclick = () => {
@@ -467,6 +553,7 @@ function init([cities, atlas, graph, example]) {
       <a class="handoff" href="${safe(googleDirections(places))}" target="_blank" rel="noopener noreferrer">${icon('location')}Open in Google Maps</a>
       <small class="external-note">Sends your stops to Google for a new route.</small>
       <ol class="steps">${route.steps.map((s, i) => `<li><button><span>${i + 1}</span>${safe(s.text)}<small>${distance(s.metres)}</small></button></li>`).join('')}</ol>`;
+    showMatches(route);
     $('#back').onclick = () => selectRoute(current, true);
     results.querySelectorAll('li button').forEach(
       (el, i) =>
@@ -581,6 +668,7 @@ function init([cities, atlas, graph, example]) {
     closeMenu();
     message();
     map.stopPicking();
+    cancelLocate();
     pending?.abort();
     clearInterval(animation);
     lab = isLab;
@@ -613,6 +701,7 @@ function init([cities, atlas, graph, example]) {
       'How to use AlgoPath',
       `
     <h3>Plan a drive</h3><p>Choose a city, type latitude and longitude, or pick a point on the map. Press Enter to search for other places. Add up to three stops, then choose Find routes. Select a time on the map to change routes.</p>
+    <h3>Check an exact location</h3><p>City suggestions mark approximate centres. Use the target beside a place to adjust it. For device location, the circle shows the estimated accuracy radius. Zoom to the entrance, move the map under the crosshair and select Use pin. The dashed gap to the driving road is a straight-line offset. The maximum road match is ${ROAD_LIMIT} m.</p>
     <h3>Explore the algorithm lab</h3><p>Dijkstra minimizes the total edge weight. BFS minimizes the number of edges. DFS follows one branch at a time. Trace path shows the resulting path. Dashed edges show other connections in the sample graph.</p>
     <h3>Map data and privacy</h3><p>The opening example is a saved OSRM route. Road requests send coordinates to <a href="https://project-osrm.org/">OSRM</a>. Worldwide searches send queries to Nominatim. Street tiles and search data come from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Only use places you are comfortable sharing with these services.</p>
     <p>The regional map uses <a href="https://www.naturalearthdata.com/">Natural Earth</a> and <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen terrain</a>, including GMTED2010 and SRTM courtesy of USGS, and ETOPO1 from NOAA. Zoom in for street detail. Maps use <a href="https://leafletjs.com">Leaflet</a>.</p>`,
